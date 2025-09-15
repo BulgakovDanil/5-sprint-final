@@ -21,13 +21,13 @@ func Info(dataset []string, dp DataParser) {
 			log.Println("Parsing error:", err)
 			continue
 		}
+		result, err := dp.ActionInfo()
+		if err != nil {
+
+			log.Println("ActionInfo error:", err)
+		}
+
+		fmt.Println(result)
 	}
 
-	result, err := dp.ActionInfo()
-	if err != nil {
-
-		log.Println("ActionInfo error:", err)
-	}
-
-	fmt.Println(result)
 }
